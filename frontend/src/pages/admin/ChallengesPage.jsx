@@ -214,7 +214,6 @@ const ChallengesPage = () => {
         {successMessage && (
           <div className="p-4 bg-emerald-950/60 border border-emerald-700/60 rounded-xl text-emerald-300 text-sm flex items-center justify-between animate-fadeIn">
             <div className="flex items-center gap-2">
-              <span>✅</span>
               <span>{successMessage}</span>
             </div>
             <button onClick={() => setSuccessMessage(null)} className="text-emerald-400 hover:text-white">✕</button>
@@ -224,7 +223,6 @@ const ChallengesPage = () => {
         {error && (
           <div className="p-4 bg-red-950/60 border border-red-800 rounded-xl text-red-300 text-sm flex items-center justify-between animate-fadeIn">
             <div className="flex items-center gap-2">
-              <span>⚠️</span>
               <span>{error}</span>
             </div>
             <button
@@ -278,7 +276,6 @@ const ChallengesPage = () => {
           ) : challenges.length === 0 ? (
             <div className="p-12 text-center space-y-4">
               <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center mx-auto text-2xl">
-                🧩
               </div>
               <h3 className="text-base font-semibold text-slate-200">
                 {search || statusFilter ? 'No matching challenges found.' : 'No challenges added to this event yet.'}

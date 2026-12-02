@@ -173,7 +173,7 @@ const ParticipantsPage = () => {
               onClick={() => setImportModal({ ...importModal, isOpen: true })}
               className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 rounded-xl text-xs font-mono font-bold transition shrink-0 cursor-pointer"
             >
-              <span>📥 Import JSON</span>
+              <span>Import JSON</span>
             </button>
             <button
               onClick={handleOpenAddModal}
@@ -189,7 +189,6 @@ const ParticipantsPage = () => {
         {successMessage && (
           <div className="p-4 bg-emerald-950/60 border border-emerald-700/60 rounded-xl text-emerald-300 text-sm flex items-center justify-between animate-fadeIn">
             <div className="flex items-center gap-2">
-              <span>✅</span>
               <span>{successMessage}</span>
             </div>
             <button onClick={() => setSuccessMessage(null)} className="text-emerald-400 hover:text-white">✕</button>
@@ -199,7 +198,6 @@ const ParticipantsPage = () => {
         {error && (
           <div className="p-4 bg-red-950/60 border border-red-800 rounded-xl text-red-300 text-sm flex items-center justify-between animate-fadeIn">
             <div className="flex items-center gap-2">
-              <span>⚠️</span>
               <span>{error}</span>
             </div>
             <button
@@ -253,7 +251,6 @@ const ParticipantsPage = () => {
           ) : participants.length === 0 ? (
             <div className="p-12 text-center space-y-4">
               <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center mx-auto text-2xl">
-                👥
               </div>
               <h3 className="text-base font-semibold text-slate-200">
                 {search || statusFilter ? 'No matching participants found.' : 'No participants added yet.'}

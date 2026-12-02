@@ -52,10 +52,17 @@ const validateEnv = () => {
     ADMIN_EMAIL: process.env.ADMIN_EMAIL || 'admin@college.edu',
     ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'Admin@BlackBox2026',
     FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:5173',
+    ENABLE_PARTICIPANT_SIGNUP: process.env.ENABLE_PARTICIPANT_SIGNUP === 'true',
     // Code Execution Sandbox Configuration
     EXECUTION_TIMEOUT_MS: parseInt(process.env.EXECUTION_TIMEOUT_MS || '5000', 10),
     EXECUTION_MAX_INPUT_LENGTH: parseInt(process.env.EXECUTION_MAX_INPUT_LENGTH || '10000', 10),
     EXECUTION_MAX_OUTPUT_LENGTH: parseInt(process.env.EXECUTION_MAX_OUTPUT_LENGTH || '65536', 10),
+    // Judge0 External Execution Provider Configuration
+    JUDGE0_API_URL: (process.env.JUDGE0_API_URL || '').replace(/\/+$/, ''),
+    JUDGE0_API_KEY: process.env.JUDGE0_API_KEY || '',
+    JUDGE0_AUTH_HEADER: process.env.JUDGE0_AUTH_HEADER || '',
+    JUDGE0_POLL_INTERVAL_MS: parseInt(process.env.JUDGE0_POLL_INTERVAL_MS || '500', 10),
+    JUDGE0_POLL_TIMEOUT_MS: parseInt(process.env.JUDGE0_POLL_TIMEOUT_MS || '15000', 10),
   };
 };
 

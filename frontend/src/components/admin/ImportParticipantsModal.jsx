@@ -114,7 +114,6 @@ const ImportParticipantsModal = ({ isOpen, onClose, onImport, isLoading }) => {
         <div className="p-6 flex-1 overflow-y-auto">
           {error && (
             <div className="mb-6 p-3 bg-red-950/40 border border-red-800/60 rounded-lg text-red-300 text-sm flex items-start gap-2">
-              <span>⚠️</span>
               <p>{error}</p>
             </div>
           )}

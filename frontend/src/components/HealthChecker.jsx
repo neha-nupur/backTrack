@@ -60,7 +60,7 @@ const HealthChecker = () => {
 
       {error && (
         <div className="p-4 bg-rose-950/60 border border-rose-800/80 rounded-lg text-rose-300 font-mono text-sm">
-          <div className="font-bold mb-1">❌ Connection Failed</div>
+          <div className="font-bold mb-1">Connection Failed</div>
           <div>{error}</div>
           <div className="text-xs text-rose-400 mt-2">
             Ensure backend server is running on port 5000 (`npm run dev:backend`).

@@ -75,7 +75,6 @@ const ParticipantFormModal = ({
 
         {(error || clientError) && (
           <div className="p-3 bg-red-950/60 border border-red-800 text-red-300 text-sm rounded-lg flex items-center gap-2">
-            <span className="text-red-400">⚠️</span>
             <span>{error || clientError}</span>
           </div>
         )}

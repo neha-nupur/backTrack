@@ -78,6 +78,57 @@ const authenticateAdmin = async (email, password) => {
 };
 
 /**
+ * Register a new Participant User
+ * Disabled unless ENABLE_PARTICIPANT_SIGNUP=true
+ */
+const signupParticipant = async ({ name, email, password }) => {
+  if (!env.ENABLE_PARTICIPANT_SIGNUP) {
+    throw new AppError(
+      'Participant self-registration is currently disabled. Please contact an administrator.',
+      403,
+      'SIGNUP_DISABLED'
+    );
+  }
+
+  assertDatabaseAvailable();
+
+  const normalizedEmail = email.toLowerCase().trim();
+  const existing = await Participant.findOne({ email: normalizedEmail });
+  if (existing) {
+    throw new AppError('An account with this email already exists.', 409, 'DUPLICATE_EMAIL');
+  }
+
+  const passwordHash = await bcrypt.hash(password, 10);
+
+  let participant;
+  try {
+    participant = await Participant.create({
+      name: name.trim(),
+      email: normalizedEmail,
+      status: PARTICIPANT_STATUS.ACTIVE,
+      passwordHash,
+    });
+  } catch (err) {
+    if (err.code === 11000) {
+      throw new AppError('An account with this email already exists.', 409, 'DUPLICATE_EMAIL');
+    }
+    throw err;
+  }
+
+  const token = generateToken(participant._id, ROLES.PARTICIPANT);
+
+  const safeParticipant = {
+    id: participant._id,
+    name: participant.name,
+    email: participant.email,
+    status: participant.status,
+    role: ROLES.PARTICIPANT,
+  };
+
+  return { user: safeParticipant, token };
+};
+
+/**
  * Authenticate Participant User
  * Uses DB-backed master password hash.
  */
@@ -172,5 +223,6 @@ module.exports = {
   verifyToken,
   authenticateAdmin,
   authenticateParticipant,
+  signupParticipant,
   getUserById,
 };

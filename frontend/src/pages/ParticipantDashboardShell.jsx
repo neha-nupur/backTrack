@@ -1,8 +1,20 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
+import {
+  FlaskConical,
+  Trophy,
+  RefreshCw,
+  AlertTriangle,
+  Zap,
+  Clock,
+  Lock,
+  CalendarDays,
+  Home,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getLiveEvents, getUpcomingEvents, startEvent } from '../services/eventService';
 import CyberBackground from '../components/CyberBackground';
+import CodingContestsSection from '../components/participant/CodingContestsSection';
 import logo from '../assets/logo.png';
 
 const formatCountdown = (milliseconds) => {
@@ -102,19 +114,19 @@ const ParticipantDashboardShell = () => {
     {
       id: 'DEMO',
       label: 'Demo Events',
-      icon: '🧪',
+      icon: FlaskConical,
       activeClass: 'bg-gradient-to-r from-[#004db3] to-[#0088cc] text-white border-cyan-500/80 shadow-[0_0_15px_rgba(0,140,255,0.35)]',
     },
     {
       id: 'CONTEST',
       label: 'Contest Events',
-      icon: '🏆',
+      icon: Trophy,
       activeClass: 'bg-gradient-to-r from-[#0066ff] to-[#00c2ff] text-white border-cyan-400 shadow-[0_0_20px_rgba(0,140,255,0.45)]',
     },
     {
       id: 'ALL',
       label: 'All Events',
-      icon: '▦',
+      icon: CalendarDays,
       activeClass: 'bg-[#0e274c] text-cyan-300 border-cyan-600/70 shadow-[0_0_12px_rgba(6,182,212,0.25)]',
     },
   ];
@@ -160,13 +172,20 @@ const ParticipantDashboardShell = () => {
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 flex-wrap">
+              <Link
+                to="/"
+                className="px-3.5 py-2 bg-[#09182f]/90 hover:bg-[#0f2549] text-slate-300 hover:text-cyan-300 text-xs font-semibold rounded-xl border border-slate-700/70 hover:border-cyan-500/50 transition flex items-center gap-1.5 shadow-sm"
+              >
+                <Home className="w-3.5 h-3.5" />
+                <span>Home</span>
+              </Link>
               <button
                 onClick={fetchEvents}
                 disabled={isLoading}
                 className="px-3.5 py-2 bg-[#09182f]/90 hover:bg-[#0f2549] text-slate-300 hover:text-white text-xs font-semibold rounded-xl border border-slate-700/70 hover:border-cyan-500/50 transition disabled:opacity-50 flex items-center gap-1.5 shadow-sm"
               >
-                <span>🔄</span>
+                <RefreshCw className="w-3.5 h-3.5" />
                 <span>Refresh</span>
               </button>
               <button
@@ -183,7 +202,7 @@ const ParticipantDashboardShell = () => {
         {error && (
           <div className="p-4 bg-red-950/50 border border-red-800/70 rounded-xl text-red-300 text-sm flex items-center justify-between shadow-lg">
             <div className="flex items-center gap-2">
-              <span>⚠️</span>
+              <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
             <button
@@ -202,20 +221,23 @@ const ParticipantDashboardShell = () => {
             <span className="text-xs text-slate-400 font-sans font-bold tracking-wider uppercase mr-2">
               EVENTS List:
             </span>
-            {TABS.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-2 text-xs font-bold rounded-xl border transition-all duration-200 flex items-center gap-2 cursor-pointer ${
-                  activeTab === tab.id
-                    ? tab.activeClass
-                    : 'bg-[#08162b]/80 text-slate-400 border-slate-800/80 hover:text-slate-200 hover:border-slate-700 hover:bg-[#0c1f3d]'
-                }`}
-              >
-                <span>{tab.icon}</span>
-                <span>{tab.label}</span>
-              </button>
-            ))}
+            {TABS.map((tab) => {
+              const TabIcon = tab.icon;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-4 py-2 text-xs font-bold rounded-xl border transition-all duration-200 flex items-center gap-2 cursor-pointer ${
+                    activeTab === tab.id
+                      ? tab.activeClass
+                      : 'bg-[#08162b]/80 text-slate-400 border-slate-800/80 hover:text-slate-200 hover:border-slate-700 hover:bg-[#0c1f3d]'
+                  }`}
+                >
+                  <TabIcon className="w-3.5 h-3.5" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
           <span className="text-xs text-slate-500 font-sans hidden md:inline">
             Select an event to practice or compete
@@ -225,7 +247,7 @@ const ParticipantDashboardShell = () => {
         {/* ── HIGHLIGHTED LIVE EVENTS SECTION ── */}
         <section className="space-y-4">
           <div className="flex items-center gap-2.5">
-            <span className="text-cyan-400 text-lg">⚡</span>
+            <Zap className="w-4 h-4 text-cyan-400" />
             <h2 className="text-base font-bold text-slate-100 tracking-wider uppercase">
               LIVE EVENTS {activeTab !== 'ALL' && `(${activeTab})`}
             </h2>
@@ -241,7 +263,9 @@ const ParticipantDashboardShell = () => {
             </div>
           ) : liveEvents.length === 0 ? (
             <div className="bg-[#071324]/50 border border-slate-800/70 rounded-2xl p-12 text-center space-y-2.5 shadow-lg">
-              <div className="text-3xl opacity-60">⏳</div>
+              <div className="flex justify-center opacity-70">
+                <Clock className="w-7 h-7 text-slate-400" />
+              </div>
               <h3 className="text-sm font-semibold text-slate-300">No events currently LIVE.</h3>
               <p className="text-xs text-slate-500 font-sans max-w-md mx-auto">
                 When an event is activated by the administrator and reaches its scheduled start time, it will appear here.
@@ -272,7 +296,7 @@ const ParticipantDashboardShell = () => {
                         <TypeBadge type={ev.type} />
                         {ev.isPasswordProtected && (
                           <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-blue-950/60 text-cyan-300 border border-cyan-700/60 flex items-center gap-1">
-                            <span>🔒</span> Protected
+                            <Lock className="w-3 h-3" /> Protected
                           </span>
                         )}
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-cyan-950/80 text-cyan-400 border border-cyan-700/60 shadow-sm">
@@ -301,7 +325,7 @@ const ParticipantDashboardShell = () => {
                     {/* Error message */}
                     {statusInfo.error && (
                       <div className="p-3 bg-red-950/50 border border-red-800/70 text-red-300 text-xs rounded-xl flex items-center gap-2 mb-4 font-sans">
-                        <span>⚠️</span>
+                        <AlertTriangle className="w-4 h-4 shrink-0" />
                         <span>{statusInfo.error}</span>
                       </div>
                     )}
@@ -358,7 +382,7 @@ const ParticipantDashboardShell = () => {
         {activeTab === 'ALL' && (
           <section className="space-y-4 pt-2">
             <div className="flex items-center gap-2.5">
-              <span className="text-amber-400 text-lg">📅</span>
+              <CalendarDays className="w-4 h-4 text-amber-400" />
               <h2 className="text-base font-bold text-slate-100 tracking-wider uppercase">UPCOMING EVENTS</h2>
               <span className="text-[10px] uppercase font-mono px-2.5 py-0.5 rounded-full bg-amber-950/80 text-amber-400 border border-amber-700/60 font-semibold shadow-sm">
                 {upcomingEvents.length} SCHEDULED
@@ -412,13 +436,18 @@ const ParticipantDashboardShell = () => {
             )}
           </section>
         )}
+
+        {/* ── NEW CODING CONTESTS SECTION ── */}
+        <CodingContestsSection />
       </div>
 
       {/* ── PASSWORD MODAL ── */}
       {notStartedEvent && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm font-mono">
           <div className="bg-[#071324] border border-amber-700/70 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5 text-center">
-            <div className="text-3xl">⏰</div>
+            <div className="flex justify-center">
+              <Clock className="w-8 h-8 text-amber-400" />
+            </div>
             <h3 className="text-base font-bold text-amber-300">Event is not started yet</h3>
             <p className="text-xs text-slate-300 font-sans">
               Please wait until the event starts before entering the event password.
@@ -444,7 +473,7 @@ const ParticipantDashboardShell = () => {
 
             <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
               <h3 className="text-base font-bold text-slate-100 flex items-center gap-2">
-                <span>🔒</span>
+                <Lock className="w-4 h-4 text-cyan-400" />
                 <span>Protected Event Access</span>
               </h3>
               <button
@@ -461,7 +490,7 @@ const ParticipantDashboardShell = () => {
 
             {passwordError && (
               <div className="p-3 bg-red-950/50 border border-red-800/70 text-red-300 text-xs rounded-xl flex items-center gap-2 font-sans">
-                <span>⚠️</span>
+                <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>{passwordError}</span>
               </div>
             )}

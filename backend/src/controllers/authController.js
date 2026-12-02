@@ -2,6 +2,20 @@ const authService = require('../services/authService');
 const { successResponse } = require('../utils/apiResponse');
 
 /**
+ * Participant Signup Controller
+ * Endpoint: POST /api/auth/signup
+ */
+const participantSignup = async (req, res, next) => {
+  try {
+    const { name, email, password } = req.body;
+    const result = await authService.signupParticipant({ name, email, password });
+    return successResponse(res, 'Participant registered successfully', result, 201);
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
  * Participant Login Controller
  * Endpoint: POST /api/auth/login
  */
@@ -50,6 +64,7 @@ const logout = async (req, res) => {
 };
 
 module.exports = {
+  participantSignup,
   participantLogin,
   adminLogin,
   getCurrentUser,

@@ -115,7 +115,6 @@ const ChallengeFormModal = ({
 
         {(error || clientError) && (
           <div className="p-3 bg-red-950/60 border border-red-800 text-red-300 text-sm rounded-lg flex items-center gap-2">
-            <span className="text-red-400">⚠️</span>
             <span>{error || clientError}</span>
           </div>
         )}
@@ -177,7 +176,6 @@ const ChallengeFormModal = ({
           <div className="space-y-1">
             <div className="flex items-center justify-between">
               <label className="block text-slate-300 font-semibold flex items-center gap-1.5">
-                <span className="text-amber-400 font-mono">🔒</span>
                 <span>Hidden JavaScript Logic</span>
                 <span className="text-red-400">*</span>
               </label>
@@ -252,7 +250,6 @@ const ChallengeFormModal = ({
 
             <div>
               <label className="block text-slate-300 mb-1 font-semibold flex items-center gap-1.5">
-                <span>💡</span>
                 <span>Hint (Participant-facing Pattern Guide)</span>
               </label>
               <input

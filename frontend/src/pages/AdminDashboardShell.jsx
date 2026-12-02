@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { RefreshCw, Code2, CalendarDays, Users, BarChart3 } from "lucide-react";
 import AdminLayout from "../layouts/AdminLayout";
 import { useAuth } from "../context/AuthContext";
 
@@ -20,22 +21,41 @@ const AdminDashboardShell = () => {
           </div>
           <button
             onClick={() => window.location.reload()}
-            className="px-3.5 py-2 bg-[#091a32] text-xs font-mono font-semibold rounded-xl text-cyan-300 hover:text-white border border-slate-700/60 hover:border-cyan-500/50 transition cursor-pointer"
+            className="px-3.5 py-2 bg-[#091a32] text-xs font-mono font-semibold rounded-xl text-cyan-300 hover:text-white border border-slate-700/60 hover:border-cyan-500/50 transition cursor-pointer flex items-center gap-1.5"
           >
-            🔄 Refresh Data
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span>Refresh Data</span>
           </button>
         </div>
 
         {/* Quick Navigation Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Link
+            to="/admin/contests"
+            className="p-6 bg-[#071324]/85 border border-slate-800/90 hover:border-cyan-500/60 rounded-2xl shadow-xl transition-all duration-300 group block relative overflow-hidden"
+            style={{ boxShadow: '0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(56, 189, 248, 0.08)' }}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-12 h-12 rounded-xl bg-blue-950/80 border border-blue-700/50 flex items-center justify-center text-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.2)]">
+                <Code2 className="w-6 h-6" />
+              </div>
+              <span className="text-xs font-mono text-cyan-400 group-hover:translate-x-1 transition font-bold">
+                Manage &rarr;
+              </span>
+            </div>
+            <h3 className="text-base font-bold text-white font-mono mb-1">Coding Contests</h3>
+            <p className="text-xs text-slate-400 font-sans leading-relaxed">
+              Create multi-question coding contests, test cases, scoring rules, and leaderboards.
+            </p>
+          </Link>
           <Link
             to="/admin/events"
             className="p-6 bg-[#071324]/85 border border-slate-800/90 hover:border-cyan-500/60 rounded-2xl shadow-xl transition-all duration-300 group block relative overflow-hidden"
             style={{ boxShadow: '0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(56, 189, 248, 0.08)' }}
           >
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 rounded-xl bg-blue-950/80 border border-blue-700/50 flex items-center justify-center text-2xl text-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.2)]">
-                🏆
+              <div className="w-12 h-12 rounded-xl bg-blue-950/80 border border-blue-700/50 flex items-center justify-center text-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.2)]">
+                <CalendarDays className="w-6 h-6" />
               </div>
               <span className="text-xs font-mono text-cyan-400 group-hover:translate-x-1 transition font-bold">
                 Manage &rarr;
@@ -53,8 +73,8 @@ const AdminDashboardShell = () => {
             style={{ boxShadow: '0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(56, 189, 248, 0.08)' }}
           >
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 rounded-xl bg-blue-950/80 border border-blue-700/50 flex items-center justify-center text-2xl text-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.2)]">
-                👥
+              <div className="w-12 h-12 rounded-xl bg-blue-950/80 border border-blue-700/50 flex items-center justify-center text-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.2)]">
+                <Users className="w-6 h-6" />
               </div>
               <span className="text-xs font-mono text-cyan-400 group-hover:translate-x-1 transition font-bold">
                 Manage &rarr;
@@ -74,8 +94,8 @@ const AdminDashboardShell = () => {
             style={{ boxShadow: '0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(56, 189, 248, 0.08)' }}
           >
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 rounded-xl bg-blue-950/80 border border-blue-700/50 flex items-center justify-center text-2xl text-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.2)]">
-                📈
+              <div className="w-12 h-12 rounded-xl bg-blue-950/80 border border-blue-700/50 flex items-center justify-center text-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.2)]">
+                <BarChart3 className="w-6 h-6" />
               </div>
               <span className="text-xs font-mono text-cyan-400 group-hover:translate-x-1 transition font-bold">
                 View &rarr;

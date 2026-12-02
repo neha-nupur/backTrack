@@ -64,7 +64,6 @@ const SettingsPage = () => {
              style={{ boxShadow: '0 4px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(56, 189, 248, 0.08)' }}>
           <div className="border-b border-slate-800/70 pb-4">
             <h2 className="text-base font-bold text-white flex items-center gap-2 font-mono">
-              <span className="text-cyan-400">🔑</span>
               <span>EVENT ACCESS PASSWORD</span>
             </h2>
             <p className="text-xs text-slate-400 mt-1 font-sans">
@@ -77,7 +76,6 @@ const SettingsPage = () => {
           {successMessage && (
             <div className="p-4 bg-cyan-950/40 border border-cyan-700/60 rounded-2xl text-cyan-300 text-sm flex items-center justify-between animate-fadeIn shadow-lg">
               <div className="flex items-center gap-2">
-                <span>✅</span>
                 <span>{successMessage}</span>
               </div>
               <button onClick={() => setSuccessMessage(null)} className="text-cyan-400 hover:text-white cursor-pointer">✕</button>
@@ -88,7 +86,6 @@ const SettingsPage = () => {
           {error && (
             <div className="p-4 bg-red-950/40 border border-red-800 rounded-2xl text-red-300 text-sm flex items-center justify-between animate-fadeIn shadow-lg">
               <div className="flex items-center gap-2">
-                <span>⚠️</span>
                 <span>{error}</span>
               </div>
               <button onClick={() => setError(null)} className="text-red-400 hover:text-white cursor-pointer">✕</button>

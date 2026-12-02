@@ -26,7 +26,12 @@ export const getActiveAuthToken = (url = '') => {
   }
 
   // Participant-specific endpoints
-  if (url.startsWith('/events') || url.startsWith('/auth/login')) {
+  if (
+    url.startsWith('/events') ||
+    url.startsWith('/contests') ||
+    url.startsWith('/auth/login') ||
+    url.startsWith('/auth/signup')
+  ) {
     return participantToken || legacyToken;
   }
 

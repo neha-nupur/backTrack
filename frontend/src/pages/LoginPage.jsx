@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { Home } from 'lucide-react';
 import apiClient from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
 import CyberBackground from '../components/CyberBackground';
@@ -111,7 +112,6 @@ const LoginPage = () => {
             {/* Error Message */}
             {error && (
               <div className="p-3 mb-4 bg-rose-950/40 border border-rose-500/30 rounded-xl text-rose-300 text-xs font-mono flex items-start gap-2 animate-fadeUp">
-                <span className="text-rose-400 font-bold">⚠</span>
                 <span>{error}</span>
               </div>
             )}
@@ -201,13 +201,27 @@ const LoginPage = () => {
             </form>
 
             {/* Portal Switcher */}
-            <div className="mt-5 pt-3.5 border-t border-slate-800/80 text-center">
+            <div className="mt-5 pt-3.5 border-t border-slate-800/80 flex flex-col gap-2 text-center">
+              <Link
+                to="/signup"
+                className="text-xs font-mono text-cyan-400/90 hover:text-cyan-300 transition flex items-center justify-center gap-1.5 group"
+              >
+                <span>New participant? Create an account</span>
+                <span className="text-cyan-500 group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
               <Link
                 to="/admin/login"
                 className="text-xs font-mono text-slate-400 hover:text-cyan-300 transition flex items-center justify-center gap-1.5 group"
               >
                 <span>Administrator Portal</span>
                 <span className="text-cyan-500 group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+              <Link
+                to="/"
+                className="text-[11px] font-mono text-slate-500 hover:text-cyan-300 transition flex items-center justify-center gap-1.5 pt-1"
+              >
+                <Home className="w-3 h-3" />
+                <span>Back to Home</span>
               </Link>
             </div>
           </div>

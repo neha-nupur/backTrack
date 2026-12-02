@@ -2,9 +2,12 @@ import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import DevVerificationPage from '../pages/DevVerificationPage';
 import LoginPage from '../pages/LoginPage';
+import SignupPage from '../pages/SignupPage';
 import AdminLoginPage from '../pages/AdminLoginPage';
 import ProtectedRoute from '../components/ProtectedRoute';
 import AdminDashboardShell from '../pages/AdminDashboardShell';
+import ContestsPage from '../pages/admin/ContestsPage';
+import ContestDetailPage from '../pages/admin/ContestDetailPage';
 import EventsPage from '../pages/admin/EventsPage';
 import ChallengesPage from '../pages/admin/ChallengesPage';
 import ParticipantsPage from '../pages/admin/ParticipantsPage';
@@ -12,6 +15,8 @@ import SettingsPage from '../pages/admin/SettingsPage';
 import AttemptsPage from '../pages/admin/AttemptsPage';
 import ResultsPage from '../pages/admin/ResultsPage';
 import ParticipantDashboardShell from '../pages/ParticipantDashboardShell';
+import ContestWorkspacePage from '../pages/participant/ContestWorkspacePage';
+import ContestResultPage from '../pages/participant/ContestResultPage';
 import ChallengePage from '../pages/participant/ChallengePage';
 import HeroPage from '../pages/HeroPage';
 import ROLES from '../constants/roles';
@@ -22,6 +27,7 @@ const AppRoutes = () => {
       <Route path="/dev" element={<DevVerificationPage />} />
 
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignupPage />} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
 
       <Route
@@ -29,6 +35,22 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute allowedRoles={[ROLES.ADMIN]}>
             <AdminDashboardShell />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/contests"
+        element={
+          <ProtectedRoute allowedRoles={[ROLES.ADMIN]}>
+            <ContestsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/contests/:contestId"
+        element={
+          <ProtectedRoute allowedRoles={[ROLES.ADMIN]}>
+            <ContestDetailPage />
           </ProtectedRoute>
         }
       />
@@ -86,6 +108,22 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute allowedRoles={[ROLES.PARTICIPANT]}>
             <ParticipantDashboardShell />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/participant/contests/:contestId/workspace"
+        element={
+          <ProtectedRoute allowedRoles={[ROLES.PARTICIPANT]}>
+            <ContestWorkspacePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/participant/contests/:contestId/result"
+        element={
+          <ProtectedRoute allowedRoles={[ROLES.PARTICIPANT]}>
+            <ContestResultPage />
           </ProtectedRoute>
         }
       />

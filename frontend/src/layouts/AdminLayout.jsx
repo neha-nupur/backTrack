@@ -1,5 +1,17 @@
 import React from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
+import {
+  LayoutDashboard,
+  Code2,
+  CalendarDays,
+  Code,
+  FileCode2,
+  BarChart3,
+  Users,
+  Settings,
+  LogOut,
+  Home,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import CyberBackground from '../components/CyberBackground';
 import logo from '../assets/logo.png';
@@ -14,13 +26,14 @@ const AdminLayout = ({ children, title = 'Administration' }) => {
   };
 
   const navItems = [
-    { label: 'Dashboard', path: '/admin/dashboard', icon: '📊' },
-    { label: 'Events', path: '/admin/events', icon: '🏆' },
-    { label: 'Challenges', path: '/admin/events', icon: '💻' },
-    { label: 'Attempts', path: '/admin/attempts', icon: '⏱️' },
-    { label: 'Results', path: '/admin/results', icon: '📈' },
-    { label: 'Participants', path: '/admin/participants', icon: '👥' },
-    { label: 'Settings', path: '/admin/settings', icon: '⚙️' },
+    { label: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
+    { label: 'Contests', path: '/admin/contests', icon: Code2 },
+    { label: 'Events', path: '/admin/events', icon: CalendarDays },
+    { label: 'Challenges', path: '/admin/events', icon: Code },
+    { label: 'Attempts', path: '/admin/attempts', icon: FileCode2 },
+    { label: 'Results', path: '/admin/results', icon: BarChart3 },
+    { label: 'Participants', path: '/admin/participants', icon: Users },
+    { label: 'Settings', path: '/admin/settings', icon: Settings },
   ];
 
   return (
@@ -46,22 +59,25 @@ const AdminLayout = ({ children, title = 'Administration' }) => {
 
           {/* Navigation Links */}
           <nav className="p-3 space-y-1">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold transition-all duration-200 ${
-                    isActive
-                      ? 'bg-gradient-to-r from-blue-900/80 to-cyan-900/40 text-cyan-300 border border-cyan-500/60 shadow-[0_0_15px_rgba(6,182,212,0.2)]'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-[#091a32]/60'
-                  }`
-                }
-              >
-                <span>{item.icon}</span>
-                <span>{item.label}</span>
-              </NavLink>
-            ))}
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.label}
+                  to={item.path}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold transition-all duration-200 ${
+                      isActive
+                        ? 'bg-gradient-to-r from-blue-900/80 to-cyan-900/40 text-cyan-300 border border-cyan-500/60 shadow-[0_0_15px_rgba(6,182,212,0.2)]'
+                        : 'text-slate-400 hover:text-slate-200 hover:bg-[#091a32]/60'
+                    }`
+                  }
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span>{item.label}</span>
+                </NavLink>
+              );
+            })}
           </nav>
         </div>
 
@@ -80,7 +96,7 @@ const AdminLayout = ({ children, title = 'Administration' }) => {
             onClick={handleLogout}
             className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#091a32] text-red-400 hover:bg-red-950/40 hover:text-red-300 border border-slate-700/60 hover:border-red-800/50 text-xs font-mono font-semibold transition cursor-pointer"
           >
-            <span>🚪</span>
+            <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>
           </button>
         </div>
@@ -94,8 +110,15 @@ const AdminLayout = ({ children, title = 'Administration' }) => {
             <span className="text-cyan-400 font-mono">&gt;</span>
             <h2 className="text-sm font-bold text-slate-100 font-mono uppercase tracking-wider">{title}</h2>
           </div>
-          <div className="flex items-center gap-4 text-xs font-mono text-slate-400">
-            <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-950/60 border border-cyan-800/50 text-cyan-400 text-[10px] font-bold">
+          <div className="flex items-center gap-3 text-xs font-mono text-slate-400">
+            <Link
+              to="/"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#091a32] hover:bg-[#0f2549] text-slate-300 hover:text-cyan-300 border border-slate-700/60 hover:border-cyan-500/50 transition"
+            >
+              <Home className="w-3.5 h-3.5" />
+              <span>Home</span>
+            </Link>
+            <span className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-950/60 border border-cyan-800/50 text-cyan-400 text-[10px] font-bold">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
               SECURE TERMINAL
             </span>

@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const env = require('./env');
 const logger = require('../utils/logger');
 
-let isConnected = false;
+let listenersAttached = false;
 
 /**
  * Sanitizes MongoDB URI to prevent credentials leaking in logs
@@ -12,11 +12,37 @@ const sanitizeUri = (uri) => {
   return uri.replace(/\/\/(.*):(.*)@/, '//***:***@');
 };
 
+/**
+ * Attach Mongoose connection lifecycle listeners once
+ */
+const attachConnectionListeners = () => {
+  if (listenersAttached) return;
+  listenersAttached = true;
+
+  mongoose.connection.on('connected', () => {
+    logger.info('Mongoose connection state: connected.');
+  });
+
+  mongoose.connection.on('reconnected', () => {
+    logger.info('Mongoose connection state: reconnected.');
+  });
+
+  mongoose.connection.on('disconnected', () => {
+    logger.warn('Mongoose connection state: disconnected.');
+  });
+
+  mongoose.connection.on('error', (err) => {
+    logger.error('Mongoose connection error:', err.message);
+  });
+};
+
 const connectDB = async (customUri = null) => {
-  if (isConnected) {
+  if (mongoose.connection.readyState === 1) {
     logger.info('MongoDB connection already established.');
     return true;
   }
+
+  attachConnectionListeners();
 
   let targetUri = customUri;
 
@@ -50,11 +76,9 @@ const connectDB = async (customUri = null) => {
       }
     }
 
-    isConnected = true;
     logger.info(`MongoDB Connected: ${conn.connection.host} / Database: ${conn.connection.name}`);
-    return true;
+    return mongoose.connection.readyState === 1;
   } catch (error) {
-    isConnected = false;
     logger.error('MongoDB connection error:', error.message);
     if (process.env.NODE_ENV === 'test') throw error;
     return false;
@@ -87,8 +111,11 @@ const assertTestDatabase = () => {
   }
 };
 
+const isDBConnected = () => mongoose.connection.readyState === 1;
+
 module.exports = {
   connectDB,
   getDBStatus,
+  isDBConnected,
   assertTestDatabase,
 };

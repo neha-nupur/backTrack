@@ -171,7 +171,7 @@ const ResultsPage = () => {
                 onClick={handleManualRefresh}
                 className="px-4 py-2 bg-[#091a32] hover:bg-[#0e274c] text-cyan-300 border border-slate-700/60 rounded-xl text-xs font-mono font-semibold transition cursor-pointer whitespace-nowrap"
               >
-                🔄 Refresh
+                Refresh
               </button>
             )}
             <button

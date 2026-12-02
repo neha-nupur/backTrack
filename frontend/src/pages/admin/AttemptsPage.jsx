@@ -83,7 +83,7 @@ const AttemptsPage = () => {
               onClick={fetchAttempts}
               className="px-4 py-2 bg-[#091a32] hover:bg-[#0e274c] text-cyan-300 border border-slate-700/60 rounded-xl text-xs font-mono font-semibold transition cursor-pointer whitespace-nowrap"
             >
-              🔄 Refresh
+              Refresh
             </button>
           </div>
         </div>
@@ -167,7 +167,7 @@ const AttemptsPage = () => {
                           {attempt.status}
                         </span>
                         <div className="text-[10px] text-slate-400 mt-1">
-                          ⏱ {attempt.executionTimeMs}ms
+                          {attempt.executionTimeMs}ms
                         </div>
                       </td>
                       <td className="px-5 py-3.5 text-right">
